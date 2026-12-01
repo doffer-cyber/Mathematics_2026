@@ -1,90 +1,41 @@
-### Solution 14. A Matrix That Is Its Own Inverse
+### Exercise 14. A Matrix That Is Its Own Inverse
 
-Given:
+Assume that a square matrix $A$ satisfies
 
-A^2 = I
+$$A^2=I.$$
 
-We want to show that:
+Show that
 
-A^(-1) = A
+$$A^{-1}=A.$$
 
+Then give an example of a $2\times2$ matrix different from $I$ and $-I$ that satisfies this condition, and verify it by multiplication.
 
-Step 1. Use the definition of the inverse.
+> **Why this exercise:** requires using the definition of the inverse in a short argument and constructing an example independently, without introducing a new topic.
 
-By definition, a matrix A^(-1) is the inverse of A if:
+---
 
-A x A^(-1) = I
+#### Solution
 
-and
+**Proof that $A^{-1} = A$**
 
-A^(-1) x A = I
+By definition, a square matrix $B$ is the inverse of $A$ if $AB = I$ and $BA = I$. Rewrite the given condition $A^2 = I$ as a product of two factors:
 
-Since A^2 = I, we can write:
+$$A \cdot A = I.$$
 
-A x A = I
+Both left multiplication and right multiplication of $A$ by $A$ yield the identity matrix $I$. By uniqueness of the matrix inverse, it follows directly that $A$ is invertible and
 
-Therefore, A satisfies the definition of its own inverse.
+$$A^{-1} = A.$$
 
-Hence:
+**Example of a $2 \times 2$ matrix with $A^2 = I$ ($A \neq \pm I$)**
 
-A^(-1) = A
+Consider the reflection matrix across the line $y = x$:
 
+$$A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \\ \end{pmatrix}.$$
 
-Step 2. Construct an example.
+Clearly $A \neq I$ and $A \neq -I$.
 
-Choose a matrix different from I and -I:
+**Verification by multiplication**
 
-A =
+$$A^2 = AA = \begin{pmatrix} 0 & 1 \\ 1 & 0 \\ \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 1 & 0 \\ \end{pmatrix} = \begin{pmatrix} 0 \cdot 0 + 1 \cdot 1 & 0 \cdot 1 + 1 \cdot 0 \\ 1 \cdot 0 + 0 \cdot 1 & 1 \cdot 1 + 0 \cdot 0 \\ \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \\ \end{pmatrix} = I.$$
 
-| 1   0 |
-| 0  -1 |
-
-
-Step 3. Verify the condition by multiplication.
-
-Calculate A^2:
-
-A^2 =
-
-| 1   0 |   | 1   0 |
-| 0  -1 | x | 0  -1 |
-
-Multiplying:
-
-A^2 =
-
-| 1(1)+0(0)       1(0)+0(-1) |
-| 0(1)+(-1)(0)    0(0)+(-1)(-1) |
-
-Simplifying:
-
-A^2 =
-
-| 1   0 |
-| 0   1 |
-
-
-Therefore:
-
-A^2 = I
-
-
-Final Answer:
-
-A^(-1) = A
-
-An example of such a matrix is:
-
-A =
-
-| 1   0 |
-| 0  -1 |
-
-
-Conclusion:
-
-A matrix satisfying A^2 = I is its own inverse.
-Such a matrix is called an involutory matrix.
-
-The example above confirms that a matrix different
-from both I and -I can also be its own inverse.
+---
