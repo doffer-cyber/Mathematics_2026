@@ -1,96 +1,49 @@
-### Solution 2. Distance as the Length of a Vector
+### Exercise 2. Distance as the Length of a Vector
 
-Given:
+The points are $A=(1,2,3)$ and $B=(4,-2,6)$.
 
-A = (1, 2, 3)
+1. Construct $\overrightarrow{AB}$.
+2. Compute its length.
+3. Compute the distance between the points using the coordinate formula.
+4. Explain why both calculations give the same result.
 
-B = (4, -2, 6)
+> **Why this exercise:** shows that the point-distance formula comes directly from the length of a difference vector.
 
+---
 
-Step 1. Construct vector AB.
+#### Solution
 
-To find vector AB, subtract the coordinates
-of A from the coordinates of B.
+**1. Construction of $\overrightarrow{AB}$**
 
-AB = B - A
+Subtract the coordinates of the initial point $A$ from the terminal point $B$:
 
-AB = (4 - 1, -2 - 2, 6 - 3)
+$$
+\overrightarrow{AB} = (4 - 1, -2 - 2, 6 - 3) = (3, -4, 3)
+$$
 
-Therefore:
+**2. Length of $\overrightarrow{AB}$**
 
-AB = (3, -4, 3)
+Compute the Euclidean norm of $\overrightarrow{AB}$:
 
+$$
+\left\|\overrightarrow{AB}\right\| = \sqrt{3^2 + (-4)^2 + 3^2} = \sqrt{9 + 16 + 9} = \sqrt{34}
+$$
 
-Step 2. Calculate the length of vector AB.
+**3. Distance via the coordinate formula**
 
-The length of a vector in three dimensions is:
+Apply the three-dimensional distance formula between $A = (x_1, y_1, z_1)$ and $B = (x_2, y_2, z_2)$:
 
-|AB| = sqrt(x^2 + y^2 + z^2)
+$$
+\begin{aligned}
+d(A, B) &= \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2} \\
+        &= \sqrt{(4 - 1)^2 + (-2 - 2)^2 + (6 - 3)^2} \\
+        &= \sqrt{9 + 16 + 9} \\
+        &= \sqrt{34}
+\end{aligned}
+$$
 
-Substitute the coordinates:
+**4. Equivalence of the two calculations**
 
-|AB| = sqrt(3^2 + (-4)^2 + 3^2)
+The displacement vector $\overrightarrow{AB}$ is defined by the coordinate differences $\Delta x = x_2 - x_1$, $\Delta y = y_2 - y_1$, and $\Delta z = z_2 - z_1$. Computing $\left\|\overrightarrow{AB}\right\| = \sqrt{(\Delta x)^2 + (\Delta y)^2 + (\Delta z)^2}$ applies the Pythagorean theorem in three dimensions to those exact coordinate differences, which is identical to the coordinate distance formula.
 
-|AB| = sqrt(9 + 16 + 9)
-
-|AB| = sqrt(34)
-
-Therefore:
-
-|AB| = sqrt(34)
-
-
-Step 3. Calculate the distance using the coordinate formula.
-
-The distance between two points is:
-
-d(A,B) = sqrt((x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2)
-
-Substitute the coordinates:
-
-d(A,B) = sqrt((4-1)^2 + (-2-2)^2 + (6-3)^2)
-
-d(A,B) = sqrt(3^2 + (-4)^2 + 3^2)
-
-d(A,B) = sqrt(9 + 16 + 9)
-
-Therefore:
-
-d(A,B) = sqrt(34)
-
-
-Step 4. Compare both calculations.
-
-Using the vector length:
-
-|AB| = sqrt(34)
-
-Using the distance formula:
-
-d(A,B) = sqrt(34)
-
-Both calculations give exactly the same result.
-
-
-Final Answer:
-
-AB = (3, -4, 3)
-
-|AB| = sqrt(34)
-
-d(A,B) = sqrt(34)
-
-Approximate distance:
-
-d(A,B) = 5.83
-
-
-Conclusion:
-
-The distance between two points is equal
-to the length of the vector connecting them.
-
-Both methods use the same coordinate differences.
-
-Therefore, the point-distance formula comes
-directly from the length of a difference vector.
+---
