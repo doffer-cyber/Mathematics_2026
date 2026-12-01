@@ -1,88 +1,56 @@
-### Solution 1. Vector Operations and Their Meaning
+### Exercise 1. Vector Operations and Their Meaning
 
-Given:
+For $u=(2,-1,3)$ and $v=(-1,4,2)$ compute
 
-u = (2, -1, 3)
-v = (-1, 4, 2)
+$$
+u+v,\qquad u-v,\qquad 3u-2v.
+$$
 
+Then verify that $(u+v)-v=u$, and explain geometrically what adding two vectors means.
 
-Step 1. Calculate u + v.
+> **Why this exercise:** reinforces basic operations and immediately connects them with their geometric meaning.
 
-Add the corresponding components:
+---
 
-u + v = (2 + (-1), -1 + 4, 3 + 2)
+#### Solution
 
-u + v = (1, 3, 5)
+**Componentwise calculations**
 
+1. **Sum $u + v$:**
 
-Step 2. Calculate u - v.
+$$
+u + v = (2 + (-1), -1 + 4, 3 + 2) = (1, 3, 5)
+$$
 
-Subtract the corresponding components:
+2. **Difference $u - v$:**
 
-u - v = (2 - (-1), -1 - 4, 3 - 2)
+$$
+u - v = (2 - (-1), -1 - 4, 3 - 2) = (3, -5, 1)
+$$
 
-u - v = (3, -5, 1)
+3. **Linear combination $3u - 2v$:**
 
+$$
+\begin{aligned}
+3u - 2v &= 3(2, -1, 3) - 2(-1, 4, 2) \\
+        &= (6, -3, 9) - (-2, 8, 4) \\
+        &= (8, -11, 5)
+\end{aligned}
+$$
 
-Step 3. Calculate 3u - 2v.
+**Verification of $(u + v) - v = u$**
 
-First, multiply each vector by its scalar:
+Subtracting $v = (-1, 4, 2)$ from $u + v = (1, 3, 5)$ gives:
 
-3u = (6, -3, 9)
+$$
+(u + v) - v = (1 - (-1), 3 - 4, 5 - 2) = (2, -1, 3) = u
+$$
 
-2v = (-2, 8, 4)
+**Geometric meaning of vector addition**
 
-Now subtract:
+Geometrically, vector addition represents the **composition of displacements** (consecutive translations in space):
 
-3u - 2v = (6 - (-2), -3 - 8, 9 - 4)
+* **Triangle (head-to-tail) rule:** Placing the tail of $v$ at the head of $u$ produces a combined displacement from the tail of $u$ to the head of $v$, represented by $u + v$.
+* **Parallelogram rule:** When $u$ and $v$ share the same initial point, $u + v$ is the main diagonal of the parallelogram spanned by $u$ and $v$.
 
-3u - 2v = (8, -11, 5)
-
-
-Step 4. Verify that (u + v) - v = u.
-
-We already calculated:
-
-u + v = (1, 3, 5)
-
-Subtract v:
-
-(u + v) - v = (1 - (-1), 3 - 4, 5 - 2)
-
-(u + v) - v = (2, -1, 3)
-
-This is equal to u.
-
-Therefore:
-
-(u + v) - v = u
-
-
-Final Answers:
-
-u + v = (1, 3, 5)
-
-u - v = (3, -5, 1)
-
-3u - 2v = (8, -11, 5)
-
-
-Geometric Meaning:
-
-Adding two vectors means combining their
-magnitudes and directions.
-
-Geometrically, the second vector is placed
-at the endpoint of the first vector.
-
-The resulting vector starts at the beginning
-of the first vector and ends at the endpoint
-of the second vector.
-
-This is known as the head-to-tail rule.
-
-Conclusion:
-
-Vector addition combines two vectors into
-one resulting vector, while subtraction can
-be understood as adding the opposite vector.
+---
