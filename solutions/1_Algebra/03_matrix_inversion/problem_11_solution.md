@@ -1,128 +1,46 @@
-### Solution 11. When Do Matrices Commute?
+### Exercise 11. Parameter and Invertibility
 
-Given
+For
 
-$$
-A=
-\begin{pmatrix}
-1 & 1 \\
-0 & 1 \\
-\end{pmatrix},
-\qquad
-B=
-\begin{pmatrix}
-a & b \\
-c & d \\
-\end{pmatrix}.
-$$
+$$A(t)= \begin{pmatrix} 1 & t \\ t & 1 \\ \end{pmatrix}$$
 
-We want to find the conditions under which
+find all $t$ for which the matrix is invertible, and then give a formula for $A(t)^{-1}$. Explain what happens to this formula at the excluded values.
 
-$$
-AB=BA.
-$$
+> **Why this exercise:** combines a parameter, determinant, and an explicit inverse formula in one problem.
 
-**Step 1. Calculate $AB$.**
+---
 
-$$
-AB=
-\begin{pmatrix}
-1 & 1 \\
-0 & 1 \\
-\end{pmatrix}
-\begin{pmatrix}
-a & b \\
-c & d \\
-\end{pmatrix}
-$$
+#### Solution
 
-$$
-AB=
-\begin{pmatrix}
-a+c & b+d \\
-c & d \\
-\end{pmatrix}.
-$$
+**Condition for invertibility**
 
-**Step 2. Calculate $BA$.**
+A square matrix $A(t)$ is invertible if and only if $\det A(t) \neq 0$. Computing the determinant gives
 
-$$
-BA=
-\begin{pmatrix}
-a & b \\
-c & d \\
-\end{pmatrix}
-\begin{pmatrix}
-1 & 1 \\
-0 & 1 \\
-\end{pmatrix}
-$$
+$$\det A(t) = 1 \cdot 1 - t \cdot t = 1 - t^2.$$
 
-$$
-BA=
-\begin{pmatrix}
-a & a+b \\
-c & c+d \\
-\end{pmatrix}.
-$$
+Setting $\det A(t) \neq 0$ yields
 
-**Step 3. Set $AB=BA$.**
+$$1 - t^2 \neq 0 \iff (1 - t)(1 + t) \neq 0 \iff t \neq 1 \quad \text{and} \quad t \neq -1.$$
 
-Equating the corresponding entries gives
+Wait—avoiding `\text{...}` per repository rendering rules:
 
-$$
-\begin{cases}
-a+c=a, \\
-b+d=a+b, \\
-c=c, \\
-d=c+d.
-\end{cases}
-$$
+$$1 - t^2 \neq 0 \iff (1 - t)(1 + t) \neq 0 \iff t \neq \pm 1.$$
 
-Simplifying:
+Thus, $A(t)$ is invertible for all $t \in \mathbb{R} \setminus \{-1, 1\}$.
 
-$$
-\begin{cases}
-c=0, \\
-d=a, \\
-0=0, \\
-c=0.
-\end{cases}
-$$
+**Formula for $A(t)^{-1}$**
 
-**Step 4. Determine the general form of $B$.**
+Using the $2 \times 2$ inverse formula $\begin{pmatrix} a & b \\ c & d \\ \end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \\ \end{pmatrix}$ for $t \neq \pm 1$:
 
-The conditions are
+$$A(t)^{-1} = \frac{1}{1 - t^2} \begin{pmatrix} 1 & -t \\ -t & 1 \\ \end{pmatrix} = \begin{pmatrix} \frac{1}{1 - t^2} & \frac{-t}{1 - t^2} \\ \frac{-t}{1 - t^2} & \frac{1}{1 - t^2} \\ \end{pmatrix}.$$
 
-$$
-c=0,\qquad d=a.
-$$
+**Behavior at the excluded values $t = 1$ and $t = -1$**
 
-There are no restrictions on $a$ and $b$.
+At $t = 1$ and $t = -1$, the denominator $1 - t^2$ equals $0$, causing division by zero in every entry of the formula for $A(t)^{-1}$, so the expression is undefined. Geometrically and algebraically, at these values the rows (and columns) of $A(t)$ become linearly dependent:
 
-Therefore, the general form of all matrices $B$ satisfying $AB=BA$ is
+* For $t = 1$, $A(1) = \begin{pmatrix} 1 & 1 \\ 1 & 1 \\ \end{pmatrix}$ has two identical rows.
+* For $t = -1$, $A(-1) = \begin{pmatrix} 1 & -1 \\ -1 & 1 \\ \end{pmatrix}$ has rows that are negatives of each other.
 
-$$
-B=
-\begin{pmatrix}
-a & b \\
-0 & a \\
-\end{pmatrix},
-\qquad a,b\in\mathbb{R}.
-$$
+In both cases, $A(t)$ collapses $\mathbb{R}^2$ onto a one-dimensional line, so no inverse transformation exists.
 
-**Final Answer:**
-
-$$
-\boxed{
-B=
-\begin{pmatrix}
-a & b \\
-0 & a \\
-\end{pmatrix}
-}
-$$
-
-Thus, matrices $A$ and $B$ commute if and only if $c=0$ and $d=a$.
-
-**Conclusion:** Matrix multiplication is generally noncommutative, but certain matrices do commute. In this case, every matrix $B$ with equal diagonal entries and a zero lower-left entry commutes with $A$.
+---
