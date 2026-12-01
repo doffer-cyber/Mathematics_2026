@@ -1,102 +1,43 @@
-### Solution 4. Dot Product and Perpendicularity
+### Exercise 4. Dot Product and Perpendicularity
 
-Given:
+For $u=(1,2,-1)$ and $v=(2,-1,3)$ compute $u\cdot v$ and determine whether the vectors are perpendicular. Then find $a$ so that $w=(2,-1,a)$ is perpendicular to $u$, and check the result.
 
-u = (1, 2, -1)
+> **Why this exercise:** shows the dot product as both a test and a tool for constructing a perpendicularity condition.
 
-v = (2, -1, 3)
+---
 
-We want to calculate the dot product and determine
-whether the vectors are perpendicular.
+#### Solution
 
+**Dot product $u \cdot v$ and perpendicularity test**
 
-Step 1. Calculate u · v.
+$$
+u \cdot v = (1)(2) + (2)(-1) + (-1)(3) = 2 - 2 - 3 = -3
+$$
 
-The dot product is calculated by multiplying
-corresponding components and adding the results.
+Because $u \cdot v = -3 \neq 0$, the vectors $u$ and $v$ are **not perpendicular**.
 
-u · v = 1(2) + 2(-1) + (-1)(3)
+**Finding $a$ so that $w \perp u$**
 
-u · v = 2 - 2 - 3
+Two nonzero vectors are perpendicular if and only if their dot product equals $0$. Setting $u \cdot w = 0$ for $w = (2, -1, a)$ gives:
 
-Therefore:
+$$
+\begin{aligned}
+u \cdot w &= (1)(2) + (2)(-1) + (-1)(a) = 0 \\
+2 - 2 - a &= 0 \\
+-a &= 0 \\
+a &= 0
+\end{aligned}
+$$
 
-u · v = -3
+**Verification**
 
+For $a = 0$, the vector is $w = (2, -1, 0)$. Computing the dot product with $u = (1, 2, -1)$ gives:
 
-Step 2. Determine whether the vectors are perpendicular.
+$$
+u \cdot w = (1)(2) + (2)(-1) + (-1)(0) = 2 - 2 + 0 = 0
+$$
 
-Two vectors are perpendicular if their dot product
-is equal to zero.
+Hence $w$ is perpendicular to $u$.
 
-Since:
+---
 
-u · v = -3
-
-And -3 is not equal to zero, the vectors
-are not perpendicular.
-
-
-Step 3. Find a so that w is perpendicular to u.
-
-Given:
-
-w = (2, -1, a)
-
-For perpendicular vectors:
-
-u · w = 0
-
-Substitute the coordinates:
-
-1(2) + 2(-1) + (-1)(a) = 0
-
-2 - 2 - a = 0
-
--a = 0
-
-Therefore:
-
-a = 0
-
-
-Step 4. Check the result.
-
-Substitute a = 0:
-
-w = (2, -1, 0)
-
-Calculate the dot product:
-
-u · w = 1(2) + 2(-1) + (-1)(0)
-
-u · w = 2 - 2 + 0
-
-Therefore:
-
-u · w = 0
-
-The result is correct.
-
-
-Final Answers:
-
-u · v = -3
-
-The vectors u and v are not perpendicular.
-
-a = 0
-
-w = (2, -1, 0)
-
-
-Conclusion:
-
-The dot product provides a way to determine
-whether two vectors are perpendicular.
-
-If the dot product equals zero, the vectors
-are perpendicular.
-
-It can also be used to find unknown components
-that satisfy a perpendicularity condition.
