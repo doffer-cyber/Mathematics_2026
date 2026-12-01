@@ -29,7 +29,7 @@ $$
 
 **Transposes $A^T$ and $B^T$**
 
-Interchanging rows and columns gives
+Interchanging the rows and columns of $A$ ($2 \times 3$) and $B$ ($3 \times 2$) yields $A^T$ ($3 \times 2$) and $B^T$ ($2 \times 3$):
 
 $$
 A^T =
@@ -45,6 +45,8 @@ A^T =
 $$
 
 **Product $AB$**
+
+Multiplying the $2 \times 3$ matrix $A$ by the $3 \times 2$ matrix $B$ produces a $2 \times 2$ matrix:
 
 $$
 \begin{aligned}
@@ -65,15 +67,21 @@ AB &=
 \end{pmatrix} \\
 &=
 \begin{pmatrix}
+1 + 4 - 3 & 0 + 2 + 9 \\
+4 + 10 - 6 & 0 + 5 + 18 \\
+\end{pmatrix} \\
+&=
+\begin{pmatrix}
 2 & 11 \\
 8 & 23 \\
-\end{pmatrix}
+\end{pmatrix}.
 \end{aligned}
 $$
 
 **Verification of $(AB)^T = B^TA^T$**
 
-1. Left-hand side $(AB)^T$:
+1. **Left-hand side $(AB)^T$:**
+   Transposing $AB$ gives
 
 $$
 (AB)^T =
@@ -85,10 +93,11 @@ $$
 \begin{pmatrix}
 2 & 8 \\
 11 & 23 \\
-\end{pmatrix}
+\end{pmatrix}.
 $$
 
-2. Right-hand side $B^TA^T$:
+2. **Right-hand side $B^TA^T$:**
+   Multiplying $B^T$ ($2 \times 3$) by $A^T$ ($3 \times 2$) gives
 
 $$
 \begin{aligned}
@@ -109,12 +118,15 @@ B^TA^T &=
 \end{pmatrix} \\
 &=
 \begin{pmatrix}
+1 + 4 - 3 & 4 + 10 - 6 \\
+0 + 2 + 9 & 0 + 5 + 18 \\
+\end{pmatrix} \\
+&=
+\begin{pmatrix}
 2 & 8 \\
 11 & 23 \\
-\end{pmatrix}
+\end{pmatrix}.
 \end{aligned}
 $$
 
-Both sides yield the same $2 \times 2$ matrix, confirming $(AB)^T = B^TA^T$.
-
----
+Both sides equal $\begin{pmatrix} 2 & 8 \\ 11 & 23 \\ \end{pmatrix}$, confirming that $(AB)^T = B^TA^T$.
