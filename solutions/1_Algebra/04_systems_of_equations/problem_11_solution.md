@@ -1,117 +1,101 @@
-### Solution 11. A Parameter in a System of Three Equations
+### Exercise 11. A Parameter in a System of Three Equations
 
-Given:
+Analyze the number of solutions depending on $t$:
 
-x + y + z = 1
-x + ty + z = 2
-x + y + tz = 3
+$$
+\begin{cases}
+x+y+z=1, \\
+x+ty+z=2, \\
+x+y+tz=3.
+\end{cases}
+$$
 
-We want to analyze the number of solutions depending on t.
+Use elimination and separately analyze the parameter values for which a standard calculation step ceases to be valid.
 
+> **Why this exercise:** develops parametric analysis while still relying only on elimination.
 
-Step 1. Eliminate x.
+---
 
-Subtract the first equation from the second equation:
+#### Solution
 
-(x + ty + z) - (x + y + z) = 2 - 1
+**Gaussian elimination**
 
-ty - y = 1
+Write the augmented matrix of the system:
 
-(t - 1)y = 1
+$$
+\begin{pmatrix}
+1 & 1 & 1 & \mid & 1 \\
+1 & t & 1 & \mid & 2 \\
+1 & 1 & t & \mid & 3 \\
+\end{pmatrix}
+$$
 
+Subtract row $1$ from row $2$ ($R_2 \leftarrow R_2 - R_1$) and subtract row $1$ from row $3$ ($R_3 \leftarrow R_3 - R_1$):
 
-Now subtract the first equation from the third equation:
+$$
+\begin{pmatrix}
+1 & 1 & 1 & \mid & 1 \\
+0 & t-1 & 0 & \mid & 1 \\
+0 & 0 & t-1 & \mid & 2 \\
+\end{pmatrix}
+$$
 
-(x + y + tz) - (x + y + z) = 3 - 1
+This corresponds to the equivalent triangular system
 
-tz - z = 2
+$$
+\begin{cases}
+x + y + z = 1, \\
+(t - 1)y = 1, \\
+(t - 1)z = 2.
+\end{cases}
+$$
 
-(t - 1)z = 2
+**Critical parameter value where division ceases to be valid**
 
+To solve the second and third equations for $y$ and $z$, the standard step is to divide by $t - 1$. This division is invalid when $t - 1 = 0$, that is, when $t = 1$.
 
-Step 2. Analyze the parameter t.
+**Case 1: $t = 1$**
 
-We obtain:
+Substituting $t = 1$ into the reduced system gives
 
-(t - 1)y = 1
-(t - 1)z = 2
+$$
+\begin{cases}
+x + y + z = 1, \\
+0 \cdot y = 1, \\
+0 \cdot z = 2.
+\end{cases}
+$$
 
-There are two possible cases.
+The equations $0 = 1$ and $0 = 2$ are contradictory. Therefore, for $t = 1$, the system is inconsistent and has **no solution**.
 
-CASE 1. When t = 1
+**Case 2: $t \neq 1$**
 
-Substituting t = 1:
+When $t \neq 1$, we have $t - 1 \neq 0$, so division by $t - 1$ is valid:
 
-0y = 1
-0z = 2
+$$
+y = \frac{1}{t - 1}, \qquad z = \frac{2}{t - 1}.
+$$
 
-Both equations are impossible.
+Substituting $y$ and $z$ back into the first equation yields
 
-Therefore, the system has no solution when:
+$$
+\begin{aligned}
+x &= 1 - y - z \\
+  &= 1 - \frac{1}{t - 1} - \frac{2}{t - 1} \\
+  &= \frac{(t - 1) - 3}{t - 1} \\
+  &= \frac{t - 4}{t - 1}.
+\end{aligned}
+$$
 
-t = 1
+Therefore, for every $t \neq 1$, the system has a **unique solution**:
 
+$$
+(x, y, z) = \left(\frac{t - 4}{t - 1},\ \frac{1}{t - 1},\ \frac{2}{t - 1}\right).
+$$
 
-CASE 2. When t is not equal to 1
+**Summary of cases**
 
-We can divide both equations by (t - 1).
+* For $t = 1$: **no solution**.
+* For $t \neq 1$: **one unique solution**.
 
-Therefore:
-
-y = 1/(t - 1)
-
-z = 2/(t - 1)
-
-
-Step 3. Find x.
-
-Using the first original equation:
-
-x + y + z = 1
-
-Substitute the values of y and z:
-
-x + 1/(t - 1) + 2/(t - 1) = 1
-
-x + 3/(t - 1) = 1
-
-x = 1 - 3/(t - 1)
-
-Simplifying:
-
-x = (t - 4)/(t - 1)
-
-
-Step 4. Write the general solution.
-
-For t not equal to 1:
-
-x = (t - 4)/(t - 1)
-y = 1/(t - 1)
-z = 2/(t - 1)
-
-
-Final Answer:
-
-CASE 1:
-When t = 1, the system has no solution.
-
-CASE 2:
-When t is not equal to 1, the system has exactly one solution:
-
-x = (t - 4)/(t - 1)
-y = 1/(t - 1)
-z = 2/(t - 1)
-
-
-Conclusion:
-
-- If t = 1, there is no solution.
-- If t is not equal to 1, there is exactly one solution.
-- There is no value of t for which the system has infinitely many solutions.
-
-The important point is that division by (t - 1) is valid
-only when t is not equal to 1.
-
-Therefore, t = 1 must be analyzed separately before
-continuing with the elimination process.
+---
