@@ -1,81 +1,97 @@
-### Exercise 1. Determinant of a 2×2 Matrix
-Compute
+### Exercise 4. Matrix Multiplication and Noncommutativity
+
+For
 
 $$
-\det
+A=
 \begin{pmatrix}
-3 & -2 \\
-5 & 4 \\
-\end{pmatrix},
-\qquad
-\det
+1 & 2 \\
+0 & 1 \\
+\end{pmatrix},\qquad B=
 \begin{pmatrix}
-1 & 7 \\
-2 & 14 \\
-\end{pmatrix}.
+2 & 0 \\
+3 & 1 \\
+\end{pmatrix}
 $$
 
-Which matrix is invertible? Justify your answer.
+compute $AB$ and $BA$. Is $AB=BA$? Use this example to explain what noncommutativity of matrix multiplication means.
 
-> **Why this exercise:** introduces the simplest determinant calculation and immediately connects it with invertibility.
+> **Why this exercise:** shows one of the most important differences between matrix multiplication and multiplication of numbers.
 
 ---
 
 #### Solution
 
-For a general 2×2 matrix, the determinant is given by
+**Computation of $AB$**
 
 $$
-M=
+\begin{aligned}
+AB &=
 \begin{pmatrix}
-a & b \\
-c & d \\
+1 & 2 \\
+0 & 1 \\
 \end{pmatrix}
-\quad\Longrightarrow\quad
-\det M = ad-bc.
-$$
-
-Denote the two given matrices by
-
-$$
-A=
 \begin{pmatrix}
-3 & -2 \\
-5 & 4 \\
+2 & 0 \\
+3 & 1 \\
+\end{pmatrix} \\
+&=
+\begin{pmatrix}
+1 \cdot 2 + 2 \cdot 3 & 1 \cdot 0 + 2 \cdot 1 \\
+0 \cdot 2 + 1 \cdot 3 & 0 \cdot 0 + 1 \cdot 1 \\
+\end{pmatrix} \\
+&=
+\begin{pmatrix}
+8 & 2 \\
+3 & 1 \\
+\end{pmatrix}
+\end{aligned}
+$$
+
+**Computation of $BA$**
+
+$$
+\begin{aligned}
+BA &=
+\begin{pmatrix}
+2 & 0 \\
+3 & 1 \\
+\end{pmatrix}
+\begin{pmatrix}
+1 & 2 \\
+0 & 1 \\
+\end{pmatrix} \\
+&=
+\begin{pmatrix}
+2 \cdot 1 + 0 \cdot 0 & 2 \cdot 2 + 0 \cdot 1 \\
+3 \cdot 1 + 1 \cdot 0 & 3 \cdot 2 + 1 \cdot 1 \\
+\end{pmatrix} \\
+&=
+\begin{pmatrix}
+2 & 4 \\
+3 & 7 \\
+\end{pmatrix}
+\end{aligned}
+$$
+
+**Comparison and meaning of noncommutativity**
+
+Comparing the two results gives
+
+$$
+\begin{pmatrix}
+8 & 2 \\
+3 & 1 \\
+\end{pmatrix}
+\neq
+\begin{pmatrix}
+2 & 4 \\
+3 & 7 \\
 \end{pmatrix},
-\qquad
-B=
-\begin{pmatrix}
-1 & 7 \\
-2 & 14 \\
-\end{pmatrix}.
 $$
 
-**First matrix**
+so $AB \neq BA$.
 
-$$
-\begin{aligned}
-\det A &= 3\cdot 4 - (-2)\cdot 5 \\
-       &= 12 + 10 \\
-       &= 22.
-\end{aligned}
-$$
+Noncommutativity of matrix multiplication means that the order of the factors affects the product: even when both products $AB$ and $BA$ are defined and have the same size, they generally produce different matrices. Unlike multiplication of real numbers, where $ab = ba$ holds identically, matrix factors cannot be freely swapped.
 
-**Second matrix**
-
-$$
-\begin{aligned}
-\det B &= 1\cdot 14 - 7\cdot 2 \\
-       &= 14 - 14 \\
-       &= 0.
-\end{aligned}
-$$
-
-**Invertibility**
-
-A square matrix is invertible if and only if its determinant is nonzero.
-
-- Since $\det A = 22 \neq 0$, the matrix $A$ is invertible.
-- Since $\det B = 0$, the matrix $B$ is not invertible. Indeed, the second row of $B$ equals $2$ times its first row, so the rows are linearly dependent.
-
-**Answer:** the determinants are $22$ and $0$, and only the first matrix is invertible.
+---
