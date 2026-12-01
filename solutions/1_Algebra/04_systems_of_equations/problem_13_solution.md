@@ -1,79 +1,87 @@
-### Solution 13. Does Every Equation Add New Information?
+### Exercise 13. Does Every Equation Add New Information?
 
-Given:
+Consider the system
 
-x1 + x2 = 10
-x2 + x3 = 8
-x1 - x3 = 2
+$$
+x_1+x_2=10,\qquad x_2+x_3=8,\qquad x_1-x_3=2.
+$$
 
+Solve it and check whether all three equations are independently necessary to describe the solution set. If one follows from the others, show this by calculation.
 
-Step 1. Express x1 using the first equation.
+> **Why this exercise:** teaches how to recognize redundant equations within a system.
 
-x1 = 10 - x2
+---
 
+#### Solution
 
-Step 2. Express x3 using the second equation.
+**Solving the system**
 
-x3 = 8 - x2
+Write the system in standard vertical form:
 
+$$
+\begin{cases}
+x_1 + x_2 = 10, \\
+x_2 + x_3 = 8, \\
+x_1 - x_3 = 2.
+\end{cases}
+$$
 
-Step 3. Check the third equation.
+Form the augmented matrix and apply row reduction:
 
-Substitute the expressions for x1 and x3:
+$$
+\begin{pmatrix}
+1 & 1 & 0 & \mid & 10 \\
+0 & 1 & 1 & \mid & 8 \\
+1 & 0 & -1 & \mid & 2 \\
+\end{pmatrix}
+$$
 
-x1 - x3 = 2
+Subtract row $1$ from row $3$ ($R_3 \leftarrow R_3 - R_1$):
 
-(10 - x2) - (8 - x2) = 2
+$$
+\begin{pmatrix}
+1 & 1 & 0 & \mid & 10 \\
+0 & 1 & 1 & \mid & 8 \\
+0 & -1 & -1 & \mid & -8 \\
+\end{pmatrix}
+$$
 
-10 - x2 - 8 + x2 = 2
+Add row $2$ to row $3$ ($R_3 \leftarrow R_3 + R_2$):
 
-2 = 2
+$$
+\begin{pmatrix}
+1 & 1 & 0 & \mid & 10 \\
+0 & 1 & 1 & \mid & 8 \\
+0 & 0 & 0 & \mid & 0 \\
+\end{pmatrix}
+$$
 
+Choosing $x_3 = t \in \mathbb{R}$ as a free parameter gives
 
-Therefore, the third equation is automatically satisfied.
+$$
+x_2 = 8 - t, \qquad x_1 = 10 - x_2 = 10 - (8 - t) = 2 + t.
+$$
 
-It does not provide any new information.
+All solutions have the form
 
+$$
+(x_1, x_2, x_3) = (2 + t,\ 8 - t,\ t), \qquad t \in \mathbb{R}.
+$$
 
-Step 4. Write the general solution.
+**Redundancy of the third equation**
 
-Let x2 = t, where t is any real number.
+Not all three equations are independently necessary; any one equation is a linear combination of the other two and can be removed without changing the solution set.
 
-From the first equation:
+Subtracting the second equation from the first directly yields the third equation:
 
-x1 = 10 - t
+$$
+\begin{aligned}
+(x_1 + x_2) - (x_2 + x_3) &= 10 - 8 \\
+x_1 + x_2 - x_2 - x_3 &= 2 \\
+x_1 - x_3 &= 2.
+\end{aligned}
+$$
 
-From the second equation:
+Because $x_1 - x_3 = 2$ follows algebraically from $x_1 + x_2 = 10$ and $x_2 + x_3 = 8$, it imposes no additional restriction on $(x_1, x_2, x_3)$.
 
-x3 = 8 - t
-
-Therefore:
-
-x1 = 10 - t
-x2 = t
-x3 = 8 - t
-
-
-Final Answer:
-
-The general solution is:
-
-(x1, x2, x3) = (10 - t, t, 8 - t)
-
-where t is any real number.
-
-
-Conclusion:
-
-All three equations do not need to be used independently.
-
-The third equation follows directly from the first two:
-
-(x1 + x2) - (x2 + x3) = 10 - 8
-
-x1 - x3 = 2
-
-Therefore, the third equation is redundant.
-
-The first two equations are sufficient to describe
-the complete solution set.
+---
