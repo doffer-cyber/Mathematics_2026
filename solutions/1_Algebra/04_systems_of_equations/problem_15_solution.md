@@ -1,139 +1,105 @@
-### Solution 15. Classifying Three Systems
+### Exercise 15. Classifying Three Systems
 
-SYSTEM 1
+For each of the following systems, perform only as much elimination as necessary to recognize its type:
 
-Given:
+**System 1**
 
-x + y = 2
-x - y = 0
+$$
+\begin{cases}
+x+y=2, \\
+x-y=0,
+\end{cases}
+$$
 
+**System 2**
 
-Step 1. Add the two equations.
+$$
+\begin{cases}
+x+y=2, \\
+2x+2y=4,
+\end{cases}
+$$
 
-(x + y) + (x - y) = 2 + 0
+**System 3**
 
-2x = 2
+$$
+\begin{cases}
+x+y=2, \\
+2x+2y=5.
+\end{cases}
+$$
 
-x = 1
+For each, justify the classification: one solution, infinitely many solutions, or no solution.
 
+> **Why this exercise:** brings together the three basic cases and requires recognizing them from the structure after elimination.
 
-Step 2. Find y.
+---
 
-Substitute x = 1 into the first equation:
+#### Solution
 
-1 + y = 2
+**System 1**
 
-y = 1
+$$
+\begin{cases}
+x + y = 2, \\
+x - y = 0.
+\end{cases}
+$$
 
+Subtract row $1$ from row $2$ ($R_2 \leftarrow R_2 - R_1$):
 
-Final classification:
+$$
+\begin{cases}
+x + y = 2, \\
+-2y = -2.
+\end{cases}
+$$
 
-The system has exactly one solution.
+* **Classification:** **one solution**.
+* **Justification:** Both variables $x$ and $y$ have nonzero pivot coefficients ($1$ and $-2$), leaving no free variables and no contradictory equations. Back-substitution uniquely determines $y = 1$ and $x = 1$.
 
-(x, y) = (1, 1)
+---
 
+**System 2**
 
+$$
+\begin{cases}
+x + y = 2, \\
+2x + 2y = 4.
+\end{cases}
+$$
 
-SYSTEM 2
+Subtract twice row $1$ from row $2$ ($R_2 \leftarrow R_2 - 2R_1$):
 
-Given:
+$$
+\begin{cases}
+x + y = 2, \\
+0 = 0.
+\end{cases}
+$$
 
-x + y = 2
-2x + 2y = 4
+* **Classification:** **infinitely many solutions**.
+* **Justification:** The second equation reduces to the tautology $0 = 0$, leaving a single non-trivial equation $x + y = 2$ in two unknowns. Consequently, $y = t \in \mathbb{R}$ can be chosen freely, giving infinitely many solutions $(x, y) = (2 - t, t)$.
 
+---
 
-Step 1. Eliminate the second equation.
+**System 3**
 
-Subtract 2 times the first equation from the second equation:
+$$
+\begin{cases}
+x + y = 2, \\
+2x + 2y = 5.
+\end{cases}
+$$
 
-R2 = R2 - 2R1
+Subtract twice row $1$ from row $2$ ($R_2 \leftarrow R_2 - 2R_1$):
 
-The result is:
-
-0 = 0
-
-
-Step 2. Interpret the result.
-
-The second equation is simply twice the first equation.
-
-Therefore, both equations represent the same line.
-
-There are infinitely many solutions.
-
-The general solution is:
-
-Let y = t.
-
-x = 2 - t
-y = t
-
-Final classification:
-
-The system has infinitely many solutions.
-
-
-
-SYSTEM 3
-
-Given:
-
-x + y = 2
-2x + 2y = 5
-
-
-Step 1. Eliminate the second equation.
-
-Subtract 2 times the first equation from the second equation:
-
-R2 = R2 - 2R1
-
-The result is:
-
-0 = 1
-
-
-Step 2. Interpret the result.
-
-The statement 0 = 1 is impossible.
-
-Therefore, the equations contradict each other.
-
-The system has no solution.
-
-Final classification:
-
-The system is inconsistent.
-
-
-
-FINAL COMPARISON
-
-SYSTEM 1:
-- Classification: One solution.
-- Solution: (x, y) = (1, 1).
-- Reason: Both variables have unique values.
-
-SYSTEM 2:
-- Classification: Infinitely many solutions.
-- Reason: The second equation is a multiple of the first equation.
-
-SYSTEM 3:
-- Classification: No solution.
-- Reason: Elimination produces the impossible statement 0 = 1.
-
-
-CONCLUSION
-
-There are three possible outcomes when solving a system
-of linear equations:
-
-1. One solution: A unique pair of values satisfies all equations.
-
-2. Infinitely many solutions: The equations represent
-   dependent conditions and do not determine a unique pair.
-
-3. No solution: The equations contradict each other.
-
-The elimination method allows us to recognize all three
-cases by examining the resulting equations.
+$$
+\begin{cases}
+x + y = 2, \\
+0 = 1.
+\end{cases}
+$$
+
+* **Classification:** **no solution**.
+* **Justification:** Elimination produces the false statement $0 = 1$, which cannot be satisfied by any real values of $x$ and $y$. The system is inconsistent.
