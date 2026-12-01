@@ -1,148 +1,47 @@
-### Solution 15. Two Methods for Solving the Same System
+### Exercise 15. Two Methods for Solving the Same System
 
-Given:
+For
 
-A =
+$$A= \begin{pmatrix} 2 & 1 \\ 1 & 3 \\ \end{pmatrix},\qquad b= \begin{pmatrix} 7 \\ 8 \\ \end{pmatrix}$$
 
-| 2  1 |
-| 1  3 |
+solve $Ax=b$ in two ways:
 
-b =
+1. using $A^{-1}b$,
+2. using Gaussian elimination.
 
-| 7 |
-| 8 |
+Compare both solutions, the number of essential steps, and state which method was simpler in this example.
 
-We want to solve:
+> **Why this exercise:** compares two known methods and prepares the student to choose a solution method consciously.
 
-Ax = b
+---
 
+#### Solution
 
-METHOD 1. Using A^(-1)b
+**Method 1: Using $x = A^{-1}b$**
 
-Step 1. Calculate the inverse of A.
+1. Compute the determinant of $A$:
 
-For a 2x2 matrix:
+$$\det A = 2 \cdot 3 - 1 \cdot 1 = 6 - 1 = 5.$$
 
-A^(-1) = 1/(ad-bc) x
+2. Form the inverse matrix $A^{-1}$:
 
-|  d  -b |
-| -c   a |
+$$A^{-1} = \frac{1}{5} \begin{pmatrix} 3 & -1 \\ -1 & 2 \\ \end{pmatrix}.$$
 
-Calculate the determinant:
+3. Multiply $A^{-1}$ by $b$:
 
-det(A) = (2 x 3) - (1 x 1) = 5
+$$x = A^{-1}b = \frac{1}{5} \begin{pmatrix} 3 & -1 \\ -1 & 2 \\ \end{pmatrix} \begin{pmatrix} 7 \\ 8 \\ \end{pmatrix} = \frac{1}{5} \begin{pmatrix} 3 \cdot 7 + (-1) \cdot 8 \\ (-1) \cdot 7 + 2 \cdot 8 \\ \end{pmatrix} = \frac{1}{5} \begin{pmatrix} 13 \\ 9 \\ \end{pmatrix} = \begin{pmatrix} \frac{13}{5} \\ \frac{9}{5} \\ \end{pmatrix}.$$
 
-Therefore:
+**Method 2: Gaussian elimination**
 
-A^(-1) = 1/5 x
+Form the augmented matrix $[A \mid b]$:
 
-|  3  -1 |
-| -1   2 |
+$$\begin{pmatrix} 2 & 1 & \mid & 7 \\ 1 & 3 & \mid & 8 \\ \end{pmatrix}$$
 
+1. Swap row $1$ and row $2$ ($R_1 \leftrightarrow R_2$) to obtain a leading $1$ without fractions:
 
-Step 2. Calculate A^(-1)b.
+$$\begin{pmatrix} 1 & 3 & \mid & 8 \\ 2 & 1 & \mid & 7 \\ \end{pmatrix}$$
 
-x = A^(-1)b
-
-x = 1/5 x
-
-|  3  -1 |   | 7 |
-| -1   2 | x | 8 |
-
-Multiplying:
-
-x = 1/5 x
-
-| 3(7) + (-1)(8) |
-| (-1)(7) + 2(8) |
-
-Simplifying:
-
-x = 1/5 x
-
-| 13 |
-|  9 |
-
-Therefore:
-
-x =
-
-| 13/5 |
-|  9/5 |
-
-
-
-METHOD 2. Using Gaussian Elimination
-
-Step 1. Write the augmented matrix.
-
-| 2  1 | 7 |
-| 1  3 | 8 |
-
-Step 2. Eliminate the first variable from the second row.
-
-Use the row operation:
-
-R2 = 2R2 - R1
-
-The new augmented matrix is:
-
-| 2  1 |  7 |
-| 0  5 |  9 |
-
-Step 3. Solve for the variables.
-
-From the second row:
-
-5x2 = 9
-
-x2 = 9/5
-
-Substitute into the first row:
-
-2x1 + x2 = 7
-
-2x1 + 9/5 = 7
-
-2x1 = 26/5
-
-x1 = 13/5
-
-Therefore:
-
-x =
-
-| 13/5 |
-|  9/5 |
-
-
-
-STEP 3. Compare both methods.
-
-Both methods give the same solution:
-
-x =
-
-| 13/5 |
-|  9/5 |
-
-Method 1 requires:
-- Calculating the determinant.
-- Finding the inverse matrix.
-- Multiplying the inverse by b.
-
-Method 2 requires:
-- Performing one row elimination.
-- Solving for the variables using substitution.
-
-
-Final Conclusion:
-
-Both methods produce the same solution.
-
-In this example, Gaussian elimination is simpler because
-it requires fewer calculations and avoids finding the
-inverse matrix.
-
-For larger systems, Gaussian elimination is generally
-more practical than calculating the inverse explicitly.
+2. Eliminate the entry below the pivot using $R_2 \leftarrow R_2 - 2R_1$:  $$
+\begin{pmatrix}
+1 & 3 & \mid & 8 \\
+0 & -5 &
