@@ -1,141 +1,137 @@
-### Exercise 9. Composing Transformations
+### Exercise 10. Columns of a Matrix Product
 
-Let
+Given
 
 $$
-S=
+A=
 \begin{pmatrix}
-2 & 0 \\
-0 & 1 \\
-\end{pmatrix},\qquad R=
+1 & 2 & 0 \\
+0 & 1 & 1 \\
+\end{pmatrix},\qquad B=
 \begin{pmatrix}
-0 & -1 \\
-1 & 0 \\
+1 & 2 \\
+-1 & 0 \\
+3 & 1 \\
 \end{pmatrix}.
 $$
 
-The matrix $S$ describes nonuniform scaling, while $R$ describes a $90^\circ$ counterclockwise rotation.
-For
+Denote the columns of $B$ by $b_1,b_2$.
 
-$$
-x=
-\begin{pmatrix}
-1 \\
-2 \\
-\end{pmatrix}
-$$
+1. Compute $Ab_1$ and $Ab_2$.
+2. Compute the matrix $AB$.
+3. Compare the results and explain why the columns of $AB$ are exactly the vectors $Ab_1$ and $Ab_2$.
 
-compute $RSx$ and $SRx$. Compare the results and explain geometrically why the order of these transformations matters.
-
-> **Why this exercise:** interprets matrix multiplication as composition of transformations.
+> **Why this exercise:** extends the interpretation of matrix-vector multiplication to a full product of two matrices instead of simply repeating another $Ax$ exercise.
 
 ---
 
 #### Solution
 
-**Computation of $RSx$ (scale first, then rotate)**
+**1. Computation of $Ab_1$ and $Ab_2$**
 
-First apply $S$ to $x$:
+The columns of $B$ are
 
 $$
-Sx =
+b_1 =
 \begin{pmatrix}
-2 & 0 \\
-0 & 1 \\
+1 \\
+-1 \\
+3 \\
+\end{pmatrix},\qquad b_2 =
+\begin{pmatrix}
+2 \\
+0 \\
+1 \\
+\end{pmatrix}.
+$$
+
+Multiplying $A$ by each column vector gives:
+
+$$
+\begin{aligned}
+Ab_1 &=
+\begin{pmatrix}
+1 & 2 & 0 \\
+0 & 1 & 1 \\
 \end{pmatrix}
 \begin{pmatrix}
 1 \\
-2 \\
-\end{pmatrix}
-=
+-1 \\
+3 \\
+\end{pmatrix} \\
+&=
 \begin{pmatrix}
-2 \\
+1 \cdot 1 + 2 \cdot (-1) + 0 \cdot 3 \\
+0 \cdot 1 + 1 \cdot (-1) + 1 \cdot 3 \\
+\end{pmatrix} \\
+&=
+\begin{pmatrix}
+-1 \\
 2 \\
 \end{pmatrix}
+\end{aligned}
 $$
 
-Next apply $R$ to $Sx$:
+and
 
 $$
-RSx = R(Sx) =
+\begin{aligned}
+Ab_2 &=
 \begin{pmatrix}
-0 & -1 \\
-1 & 0 \\
+1 & 2 & 0 \\
+0 & 1 & 1 \\
 \end{pmatrix}
 \begin{pmatrix}
 2 \\
-2 \\
-\end{pmatrix}
-=
-\begin{pmatrix}
--2 \\
-2 \\
-\end{pmatrix}
-$$
-
-**Computation of $SRx$ (rotate first, then scale)**
-
-First apply $R$ to $x$:
-
-$$
-Rx =
-\begin{pmatrix}
-0 & -1 \\
-1 & 0 \\
-\end{pmatrix}
-\begin{pmatrix}
+0 \\
 1 \\
+\end{pmatrix} \\
+&=
+\begin{pmatrix}
+1 \cdot 2 + 2 \cdot 0 + 0 \cdot 1 \\
+0 \cdot 2 + 1 \cdot 0 + 1 \cdot 1 \\
+\end{pmatrix} \\
+&=
+\begin{pmatrix}
 2 \\
-\end{pmatrix}
-=
-\begin{pmatrix}
--2 \\
 1 \\
-\end{pmatrix}
+\end{pmatrix}.
+\end{aligned}
 $$
 
-Next apply $S$ to $Rx$:
+**2. Computation of $AB$**
 
 $$
-SRx = S(Rx) =
+\begin{aligned}
+AB &=
 \begin{pmatrix}
-2 & 0 \\
-0 & 1 \\
+1 & 2 & 0 \\
+0 & 1 & 1 \\
 \end{pmatrix}
 \begin{pmatrix}
--2 \\
-1 \\
-\end{pmatrix}
-=
+1 & 2 \\
+-1 & 0 \\
+3 & 1 \\
+\end{pmatrix} \\
+&=
 \begin{pmatrix}
--4 \\
-1 \\
+1 \cdot 1 + 2 \cdot (-1) + 0 \cdot 3 & 1 \cdot 2 + 2 \cdot 0 + 0 \cdot 1 \\
+0 \cdot 1 + 1 \cdot (-1) + 1 \cdot 3 & 0 \cdot 2 + 1 \cdot 0 + 1 \cdot 1 \\
+\end{pmatrix} \\
+&=
+\begin{pmatrix}
+-1 & 2 \\
+2 & 1 \\
 \end{pmatrix}
+\end{aligned}
 $$
 
-**Comparison and geometric explanation**
+**3. Comparison and structural explanation**
 
-The resulting vectors differ:
+The first column of $AB$ is $\begin{pmatrix} -1 \\ 2 \\ \end{pmatrix} = Ab_1$, and the second column of $AB$ is $\begin{pmatrix} 2 \\ 1 \\ \end{pmatrix} = Ab_2$.
+
+By definition of matrix multiplication, the $(i, j)$-entry of $AB$ is the dot product of row $i$ of $A$ with column $j$ of $B$ ($b_j$). Collecting all rows $i = 1, \dots, m$ for a fixed column $j$ produces the exact sequence of dot products defining the matrix-vector product $Ab_j$. Thus, $B = \begin{pmatrix} b_1 & b_2 \end{pmatrix}$ implies
 
 $$
-RSx =
-\begin{pmatrix}
--2 \\
-2 \\
-\end{pmatrix}
-\neq
-\begin{pmatrix}
--4 \\
-1 \\
-\end{pmatrix}
-= SRx.
+AB = A\begin{pmatrix} b_1 & b_2 \end{pmatrix} = \begin{pmatrix} Ab_1 & Ab_2 \end{pmatrix}.
 $$
-
-Geometrically, $S$ stretches coordinates by a factor of $2$ strictly along the **horizontal ($x$) axis** while leaving the vertical ($y$) coordinate unchanged:
-
-* In $RSx$, the original $x$-coordinate ($1$) is doubled first to $2$, and the subsequent $90^\circ$ counterclockwise rotation maps that doubled horizontal component onto the vertical axis, yielding $(-2, 2)$.
-* In $SRx$, the rotation occurs first, moving the original $y$-coordinate ($2$) onto the negative $x$-axis as $-2$. The horizontal stretch $S$ then doubles that new $x$-coordinate to $-4$, yielding $(-4, 1)$.
-
-Because $S$ acts anisotropically (stretching one coordinate axis differently from the other), rotating before scaling changes which geometric component of the vector lies along the stretched axis.
-
----
