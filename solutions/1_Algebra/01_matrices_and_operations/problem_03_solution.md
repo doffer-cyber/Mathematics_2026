@@ -16,18 +16,23 @@ determine whether they are defined. If so, state the size of the result. Justify
 
 > **Why this exercise:** forces an understanding of dimension compatibility before carrying out any calculation.
 
+---
+
 #### Solution
 
-**Compatibility condition.** If $X$ has size $m\times n$ and $Y$ has size $p\times q$, then the product $XY$ is defined if and only if $n=p$, that is, the number of columns of $X$ equals the number of rows of $Y$. In this case $XY$ has size $m\times q$.
+**Dimension compatibility condition**
 
-**Product $AB$**
+A matrix product $XY$ is defined if and only if the number of columns of the left factor $X$ equals the number of rows of the right factor $Y$. If $X$ has size $m \times n$ and $Y$ has size $n \times p$, then the product $XY$ has size $m \times p$.
 
-Here $A$ is $2\times3$ and $B$ is $3\times4$. The inner dimensions are $3$ and $3$, which are equal. The product is defined, and $AB$ has size $2\times4$.
+| Product | Factor dimensions | Inner dimensions equal? | Defined? | Result size |
+| :--- | :--- | :--- | :--- | :--- |
+| $AB$ | $(2 \times 3)(3 \times 4)$ | $3 = 3$ | Yes | $2 \times 4$ |
+| $BA$ | $(3 \times 4)(2 \times 3)$ | $4 \neq 2$ | No | — |
+| $BC$ | $(3 \times 4)(4 \times 2)$ | $4 = 4$ | Yes | $3 \times 2$ |
+| $CB$ | $(4 \times 2)(3 \times 4)$ | $2 \neq 3$ | No | — |
+| $AC$ | $(2 \times 3)(4 \times 2)$ | $3 \neq 4$ | No | — |
+| $CA$ | $(4 \times 2)(2 \times 3)$ | $2 = 2$ | Yes | $4 \times 3$ |
+| $AD$ | $(2 \times 3)(2 \times 2)$ | $3 \neq 2$ | No | — |
+| $DA$ | $(2 \times 2)(2 \times 3)$ | $2 = 2$ | Yes | $2 \times 3$ |
 
-**Product $BA$**
-
-Here $B$ is $3\times4$ and $A$ is $2\times3$. The inner dimensions are $4$ and $2$, which are not equal. The product is not defined.
-
-**Product $BC$**
-
-Here $B$ is $3\times4$ and $C$ is $4\times2$. The inner
+---
