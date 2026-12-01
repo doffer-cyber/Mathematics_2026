@@ -1,41 +1,39 @@
-Given:
-u = (1, 2, 3)
-v = (2, 4, 6)
-w = (0, 1, 1)
+### Exercise 7. Linear Dependence Without Heavy Computation
 
-1) Identify the relation between u and v
+Given
 
-Compare the coordinates:
+$$
+u=(1,2,3),\qquad v=(2,4,6),\qquad w=(0,1,1).
+$$
 
-v = 2 * u
+Identify a specific relation between $u$ and $v$, decide whether the three vectors can be linearly independent, and explain why no long calculation is needed.
 
-Because:
+> **Why this exercise:** develops the habit of recognizing structure before applying a computational procedure.
 
-2 * (1, 2, 3) = (2, 4, 6)
+---
 
-Therefore, v is a scalar multiple of u.
+#### Solution
 
-2) Can the three vectors be linearly independent?
+**Specific relation between $u$ and $v$**
 
-No.
+Every coordinate of $v$ is twice the corresponding coordinate of $u$:
 
-For vectors to be linearly independent, none of them
-can be written as a combination of the others.
-
-But here:
-
+$$
 v = 2u
+$$
 
-This means there is already a dependence relation.
+Equivalently, $2u - v = (0, 0, 0)$.
 
-3) Explain why no long calculation is needed
+**Linear independence decision**
 
-We can write:
+The set $\{u, v, w\}$ **cannot be linearly independent**; it is **linearly dependent**.
 
-2u - v + 0w = (0, 0, 0)
+**Explanation**
 
-The coefficients are not all zero.
+A set of vectors is linearly dependent if there exists a nontrivial linear combination equal to the zero vector. Using the relation $v = 2u$, we immediately form:
 
-This proves that the vectors are linearly dependent.
+$$
+2u - 1v + 0w = (0, 0, 0)
+$$
 
-The vector w does not change this conclusion.
+Because the coefficients $(2, -1, 0)$ are not all zero, linear dependence is established directly without computing a $3 \times 3$ determinant or performing Gaussian elimination (and in general, any set containing two proportional vectors is automatically linearly dependent regardless of the remaining vectors).
