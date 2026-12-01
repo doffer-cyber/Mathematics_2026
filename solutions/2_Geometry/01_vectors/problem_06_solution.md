@@ -1,61 +1,53 @@
-Given:
-u = (4, 2)
-v = (1, 1)
+### Exercise 6. Projection and Perpendicular Component
 
-1) Calculate the projection of u onto v
+Find the projection of $u=(4,2)$ onto the direction $v=(1,1)$. Then compute
 
-Formula:
+$$
+r=u-\mathrm{proj}_v\,u
+$$
 
-proj_v(u) = ((u . v) / (v . v)) * v
+and verify that $r\cdot v=0$. Explain this result geometrically.
 
-First calculate the dot product:
+> **Why this exercise:** shows projection as a decomposition into parallel and perpendicular components.
 
-u . v = (4)(1) + (2)(1)
-u . v = 6
+---
 
-Calculate v . v:
+#### Solution
 
-v . v = (1)(1) + (1)(1)
-v . v = 2
+**Projection of $u$ onto $v$**
 
-Substitute:
+Compute $u \cdot v$ and $\|v\|^2$:
 
-proj_v(u) = (6/2) * (1, 1)
-proj_v(u) = 3 * (1, 1)
+$$
+u \cdot v = (4)(1) + (2)(1) = 6, \qquad \|v\|^2 = 1^2 + 1^2 = 2
+$$
 
-Therefore:
+Apply the orthogonal projection formula:
 
-proj_v(u) = (3, 3)
+$$
+\mathrm{proj}_v\,u = \frac{u \cdot v}{\|v\|^2}v = \frac{6}{2}(1, 1) = 3(1, 1) = (3, 3)
+$$
 
-2) Calculate r
+**Perpendicular component $r$**
 
-Formula:
+$$
+r = u - \mathrm{proj}_v\,u = (4, 2) - (3, 3) = (1, -1)
+$$
 
-r = u - proj_v(u)
+**Verification that $r \cdot v = 0$**
 
-r = (4, 2) - (3, 3)
+$$
+r \cdot v = (1)(1) + (-1)(1) = 1 - 1 = 0
+$$
 
-r = (1, -1)
+**Geometric explanation**
 
-3) Verify that r is perpendicular to v
+Orthogonal projection decomposes the vector $u$ into a sum of two mutually perpendicular vectors:
 
-Calculate the dot product:
+$$
+u = \mathrm{proj}_v\,u + r
+$$
 
-r . v = (1)(1) + (-1)(1)
-r . v = 1 - 1
-r . v = 0
+The component $\mathrm{proj}_v\,u = (3, 3)$ is the shadow of $u$ cast perpendicularly onto the line spanned by $v$, while $r = (1, -1)$ is the shortest displacement vector connecting the tip of $\mathrm{proj}_v\,u$ on that line to the tip of $u$. Because the shortest segment from a point to a line meets the line at a right angle, $r$ is orthogonal to $v$.
 
-Since the dot product is zero, r is perpendicular to v.
-
-4) Geometric explanation
-
-The projection (3, 3) represents the component of u
-that is parallel to v.
-
-The vector r = (1, -1) represents the remaining
-perpendicular component.
-
-Together, they reconstruct the original vector:
-
-u = (3, 3) + (1, -1)
-u = (4, 2)
+---
