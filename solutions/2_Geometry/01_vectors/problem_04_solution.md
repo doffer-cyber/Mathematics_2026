@@ -1,29 +1,3 @@
-### Exercise 3. Vector Normalization
-
-Given $v = (3, 4)$:
-
-**1. Norm of $v$.**
-
-$$
-\|v\| = \sqrt{3^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5.
-$$
-
-**2. Unit vector $e$.** Dividing $v$ by its norm:
-
-$$
-e = \frac{v}{\|v\|} = \frac{1}{5}(3, 4) = \left(\frac{3}{5}, \frac{4}{5}\right).
-$$
-
-**3. Verification that $\|e\| = 1$.**
-
-$$
-\begin{aligned}
-\|e\| &= \sqrt{\left(\frac{3}{5}\right)^2 + \left(\frac{4}{5}\right)^2} \\
-      &= \sqrt{\frac{9}{25} + \frac{16}{25}} \\
-      &= \sqrt{\frac{25}{25}} = 1.
-\end{aligned}
-$$
-
 **4. Reconstruction of $v$.**
 
 $$
@@ -34,5 +8,43 @@ $$
 
 - **Changes:** the length (magnitude) is scaled from $5$ to $1$.
 - **Unchanged:** the direction and orientation of the vector remain identical.
+
+---
+
+### Exercise 4. Dot Product and Perpendicularity
+
+Given $u = (1, 2, -1)$ and $v = (2, -1, 3)$:
+
+**1. Dot product $u \cdot v$.**
+
+$$
+\begin{aligned}
+u \cdot v &= (1)(2) + (2)(-1) + (-1)(3) \\
+          &= 2 - 2 - 3 \\
+          &= -3.
+\end{aligned}
+$$
+
+Since $u \cdot v = -3 \neq 0$, the vectors $u$ and $v$ are **not perpendicular**.
+
+**2. Finding $a$ so that $w = (2, -1, a)$ is perpendicular to $u$.** Perpendicularity requires $u \cdot w = 0$:
+
+$$
+\begin{aligned}
+u \cdot w &= (1)(2) + (2)(-1) + (-1)(a) \\
+          &= 2 - 2 - a \\
+          &= -a.
+\end{aligned}
+$$
+
+Setting $-a = 0$ yields $a = 0$, so $w = (2, -1, 0)$.
+
+**3. Verification.**
+
+$$
+u \cdot w = (1)(2) + (2)(-1) + (-1)(0) = 2 - 2 + 0 = 0.
+$$
+
+Thus $w = (2, -1, 0)$ is perpendicular to $u$.
 
 ---
