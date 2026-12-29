@@ -1,49 +1,38 @@
-### Exercise 5. Angle Between Vectors
+### Exercise 3. Vector Normalization
 
-Given $u=(1,1,0)$ and $v=(1,0,1)$:
+Given $v = (3, 4)$:
 
-1. Use the sign of $u\cdot v$ to predict the type of angle.
-2. Compute the angle.
-3. Compare the result with the prediction.
-
-> **Why this exercise:** teaches how to extract qualitative information first and only then perform the exact calculation.
-
----
-
-#### Solution
-
-**1. Qualitative prediction from the sign of $u \cdot v$**
-
-Compute the dot product:
+**1. Norm of $v$.**
 
 $$
-u \cdot v = (1)(1) + (1)(0) + (0)(1) = 1
+\|v\| = \sqrt{3^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5.
 $$
 
-Since $u \cdot v = 1 > 0$ and both vectors are nonzero, $\cos\theta > 0$, which predicts that the angle $\theta$ between $u$ and $v$ is **acute** ($0^\circ \le \theta < 90^\circ$).
-
-**2. Exact computation of the angle**
-
-Compute the norms of $u$ and $v$:
+**2. Unit vector $e$.** Dividing $v$ by its norm:
 
 $$
-\|u\| = \sqrt{1^2 + 1^2 + 0^2} = \sqrt{2}, \qquad \|v\| = \sqrt{1^2 + 0^2 + 1^2} = \sqrt{2}
+e = \frac{v}{\|v\|} = \frac{1}{5}(3, 4) = \left(\frac{3}{5}, \frac{4}{5}\right).
 $$
 
-Use the dot product angle formula:
+**3. Verification that $\|e\| = 1$.**
 
 $$
-\cos\theta = \frac{u \cdot v}{\|u\|\,\|v\|} = \frac{1}{\sqrt{2} \cdot \sqrt{2}} = \frac{1}{2}
+\begin{aligned}
+\|e\| &= \sqrt{\left(\frac{3}{5}\right)^2 + \left(\frac{4}{5}\right)^2} \\
+      &= \sqrt{\frac{9}{25} + \frac{16}{25}} \\
+      &= \sqrt{\frac{25}{25}} = 1.
+\end{aligned}
 $$
 
-Since $\theta \in [0, \pi]$, this yields:
+**4. Reconstruction of $v$.**
 
 $$
-\theta = \arccos\left(\frac{1}{2}\right) = \frac{\pi}{3}\,\mathrm{rad} = 60^\circ
+\|v\|e = 5\left(\frac{3}{5}, \frac{4}{5}\right) = (3, 4) = v.
 $$
 
-**3. Comparison with prediction**
+**What changes and what remains unchanged.** Because $e$ is obtained by multiplying $v$ by the positive scalar $\frac{1}{\|v\|} = \frac{1}{5}$:
 
-The computed angle $\theta = 60^\circ$ lies strictly between $0^\circ$ and $90^\circ$, confirming the prediction that the angle is acute.
+- **Changes:** the length (magnitude) is scaled from $5$ to $1$.
+- **Unchanged:** the direction and orientation of the vector remain identical.
 
 ---
