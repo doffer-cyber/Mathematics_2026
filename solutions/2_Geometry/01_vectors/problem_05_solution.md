@@ -1,38 +1,33 @@
-### Exercise 3. Vector Normalization
+### Exercise 5. Angle Between Vectors
 
-Given $v = (3, 4)$:
+Given $u = (1, 1, 0)$ and $v = (1, 0, 1)$:
 
-**1. Norm of $v$.**
-
-$$
-\|v\| = \sqrt{3^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5.
-$$
-
-**2. Unit vector $e$.** Dividing $v$ by its norm:
+**1. Prediction from the sign of $u \cdot v$.**
 
 $$
-e = \frac{v}{\|v\|} = \frac{1}{5}(3, 4) = \left(\frac{3}{5}, \frac{4}{5}\right).
+u \cdot v = (1)(1) + (1)(0) + (0)(1) = 1 > 0.
 $$
 
-**3. Verification that $\|e\| = 1$.**
+Because $u \cdot v > 0$, we have $\cos\theta > 0$, which predicts that the angle $\theta$ between $u$ and $v$ is **acute** ($0 < \theta < \frac{\pi}{2}$).
+
+**2. Exact calculation of the angle.** Computing the norms:
 
 $$
-\begin{aligned}
-\|e\| &= \sqrt{\left(\frac{3}{5}\right)^2 + \left(\frac{4}{5}\right)^2} \\
-      &= \sqrt{\frac{9}{25} + \frac{16}{25}} \\
-      &= \sqrt{\frac{25}{25}} = 1.
-\end{aligned}
+\|u\| = \sqrt{1^2 + 1^2 + 0^2} = \sqrt{2}, \qquad \|v\| = \sqrt{1^2 + 0^2 + 1^2} = \sqrt{2}.
 $$
 
-**4. Reconstruction of $v$.**
+Using the dot-product formula:
 
 $$
-\|v\|e = 5\left(\frac{3}{5}, \frac{4}{5}\right) = (3, 4) = v.
+\cos\theta = \frac{u \cdot v}{\|u\|\,\|v\|} = \frac{1}{\sqrt{2} \cdot \sqrt{2}} = \frac{1}{2}.
 $$
 
-**What changes and what remains unchanged.** Because $e$ is obtained by multiplying $v$ by the positive scalar $\frac{1}{\|v\|} = \frac{1}{5}$:
+Therefore,
 
-- **Changes:** the length (magnitude) is scaled from $5$ to $1$.
-- **Unchanged:** the direction and orientation of the vector remain identical.
+$$
+\theta = \arccos\left(\frac{1}{2}\right) = \frac{\pi}{3} = 60^\circ.
+$$
+
+**3. Comparison with the prediction.** The exact angle is $60^\circ$ ($\frac{\pi}{3}$), which lies strictly between $0^\circ$ and $90^\circ$ and is therefore acute, matching the prediction from the positive dot product.
 
 ---
