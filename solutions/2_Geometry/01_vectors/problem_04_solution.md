@@ -1,43 +1,38 @@
-### Exercise 4. Dot Product and Perpendicularity
+### Exercise 3. Vector Normalization
 
-For $u=(1,2,-1)$ and $v=(2,-1,3)$ compute $u\cdot v$ and determine whether the vectors are perpendicular. Then find $a$ so that $w=(2,-1,a)$ is perpendicular to $u$, and check the result.
+Given $v = (3, 4)$:
 
-> **Why this exercise:** shows the dot product as both a test and a tool for constructing a perpendicularity condition.
-
----
-
-#### Solution
-
-**Dot product $u \cdot v$ and perpendicularity test**
+**1. Norm of $v$.**
 
 $$
-u \cdot v = (1)(2) + (2)(-1) + (-1)(3) = 2 - 2 - 3 = -3
+\|v\| = \sqrt{3^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5.
 $$
 
-Because $u \cdot v = -3 \neq 0$, the vectors $u$ and $v$ are **not perpendicular**.
+**2. Unit vector $e$.** Dividing $v$ by its norm:
 
-**Finding $a$ so that $w \perp u$**
+$$
+e = \frac{v}{\|v\|} = \frac{1}{5}(3, 4) = \left(\frac{3}{5}, \frac{4}{5}\right).
+$$
 
-Two nonzero vectors are perpendicular if and only if their dot product equals $0$. Setting $u \cdot w = 0$ for $w = (2, -1, a)$ gives:
+**3. Verification that $\|e\| = 1$.**
 
 $$
 \begin{aligned}
-u \cdot w &= (1)(2) + (2)(-1) + (-1)(a) = 0 \\
-2 - 2 - a &= 0 \\
--a &= 0 \\
-a &= 0
+\|e\| &= \sqrt{\left(\frac{3}{5}\right)^2 + \left(\frac{4}{5}\right)^2} \\
+      &= \sqrt{\frac{9}{25} + \frac{16}{25}} \\
+      &= \sqrt{\frac{25}{25}} = 1.
 \end{aligned}
 $$
 
-**Verification**
-
-For $a = 0$, the vector is $w = (2, -1, 0)$. Computing the dot product with $u = (1, 2, -1)$ gives:
+**4. Reconstruction of $v$.**
 
 $$
-u \cdot w = (1)(2) + (2)(-1) + (-1)(0) = 2 - 2 + 0 = 0
+\|v\|e = 5\left(\frac{3}{5}, \frac{4}{5}\right) = (3, 4) = v.
 $$
 
-Hence $w$ is perpendicular to $u$.
+**What changes and what remains unchanged.** Because $e$ is obtained by multiplying $v$ by the positive scalar $\frac{1}{\|v\|} = \frac{1}{5}$:
+
+- **Changes:** the length (magnitude) is scaled from $5$ to $1$.
+- **Unchanged:** the direction and orientation of the vector remain identical.
 
 ---
-
