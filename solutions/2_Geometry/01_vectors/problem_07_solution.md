@@ -3,37 +3,23 @@
 Given
 
 $$
-u=(1,2,3),\qquad v=(2,4,6),\qquad w=(0,1,1).
+u = (1, 2, 3), \qquad v = (2, 4, 6), \qquad w = (0, 1, 1).
 $$
 
-Identify a specific relation between $u$ and $v$, decide whether the three vectors can be linearly independent, and explain why no long calculation is needed.
-
-> **Why this exercise:** develops the habit of recognizing structure before applying a computational procedure.
-
----
-
-#### Solution
-
-**Specific relation between $u$ and $v$**
-
-Every coordinate of $v$ is twice the corresponding coordinate of $u$:
+**1. Relation between $u$ and $v$.** Comparing components directly:
 
 $$
-v = 2u
+v = (2, 4, 6) = 2(1, 2, 3) = 2u.
 $$
 
-Equivalently, $2u - v = (0, 0, 0)$.
+Thus $v$ is a scalar multiple of $u$.
 
-**Linear independence decision**
-
-The set $\{u, v, w\}$ **cannot be linearly independent**; it is **linearly dependent**.
-
-**Explanation**
-
-A set of vectors is linearly dependent if there exists a nontrivial linear combination equal to the zero vector. Using the relation $v = 2u$, we immediately form:
+**2. Linear independence.** The three vectors **cannot be linearly independent**; they are **linearly dependent**. Writing a nontrivial linear combination equal to the zero vector:
 
 $$
-2u - 1v + 0w = (0, 0, 0)
+2u - v + 0w = (2, 4, 6) - (2, 4, 6) + (0, 0, 0) = (0, 0, 0),
 $$
 
-Because the coefficients $(2, -1, 0)$ are not all zero, linear dependence is established directly without computing a $3 \times 3$ determinant or performing Gaussian elimination (and in general, any set containing two proportional vectors is automatically linearly dependent regardless of the remaining vectors).
+with coefficients $(2, -1, 0) \neq (0, 0, 0)$.
+
+**3. Why no long calculation is needed.** A set of vectors is linearly dependent whenever any proper subset is already linearly dependent. Because $u$ and $v$ are collinear ($v = 2u$), the pair $\{u, v\}$ is dependent, so adding any third vector $w$ automatically yields a linearly dependent set—no determinant or Gaussian elimination is required.
